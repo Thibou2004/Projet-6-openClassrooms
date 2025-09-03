@@ -31,12 +31,20 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(
+  "/images",
+  express.static(path.join(__dirname, "images"), {
+    setHeaders: (res) => {
+      res.setHeader("Cache-Control", "no-cache");
+    },
+  })
+);
+
 app.use((error, req, res, next) => {
   console.error('Erreur serveur :', error);
   res.status(500).json({ error: error.message });
 });
 
 app.use("/api/auth", userRoutes)
-app.use("/images", express.static(path.join(__dirname, "images")))
 app.use("/api/books", bookRoutes)
 module.exports = app;

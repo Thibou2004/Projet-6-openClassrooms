@@ -137,7 +137,7 @@ exports.addNewRating = async (req, res) => {
        book.ratings.push(userRate)
 
        const total = book.ratings.reduce((acc, rate) => acc + rate.grade, 0)
-       book.averageRating = Math.ceil(total / book.ratings.length)
+       book.averageRating = Math.floor(total / book.ratings.length)
 
        await book.save()
        return res.status(200).json(book)
